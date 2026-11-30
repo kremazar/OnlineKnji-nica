@@ -1,6 +1,8 @@
 let archiveData = [];
 let currentCategory = null;
 
+const FLAT_CATEGORIES = ["GODIŠNJACI", "OSTALA GRAĐA"];
+
 const icons = {
   NOVINE:
     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>',
@@ -17,8 +19,12 @@ const yearSelect = document.getElementById("yearSelect");
 const issueSelect = document.getElementById("issueSelect");
 const openPdfBtn = document.getElementById("openPdfBtn");
 
+function isFlatCategory(categoryName) {
+  return FLAT_CATEGORIES.includes((categoryName || "").toUpperCase());
+}
+
 function getFallbackInfo(pubName) {
-  if (!pubName) return null;
+  if (!pubName || typeof fallbackDescriptions === "undefined") return null;
   const normalize = (str) =>
     str
       .toLowerCase()
@@ -86,12 +92,12 @@ function renderCategoryCards() {
     const homeCard = document.createElement("div");
     homeCard.className = "category-card";
     homeCard.innerHTML = `
-                <div>
-                    <div class="cat-icon">${iconSvg}</div>
-                    <div class="cat-title">${catObj.category}</div>
-                </div>
-                <div class="cat-count">${countText}</div>
-            `;
+      <div>
+        <div class="cat-icon">${iconSvg}</div>
+        <div class="cat-title">${catObj.category}</div>
+      </div>
+      <div class="cat-count">${countText}</div>
+    `;
     homeCard.addEventListener("click", () => {
       switchTab("gradja");
       selectCategory(catObj);
@@ -102,12 +108,12 @@ function renderCategoryCards() {
     gradjaCard.className = "category-card";
     gradjaCard.dataset.cat = catObj.category;
     gradjaCard.innerHTML = `
-                <div>
-                    <div class="cat-icon">${iconSvg}</div>
-                    <div class="cat-title">${catObj.category}</div>
-                </div>
-                <div class="cat-count">${countText}</div>
-            `;
+      <div>
+        <div class="cat-icon">${iconSvg}</div>
+        <div class="cat-title">${catObj.category}</div>
+      </div>
+      <div class="cat-count">${countText}</div>
+    `;
     gradjaCard.addEventListener("click", () => selectCategory(catObj));
     gradjaContainer.appendChild(gradjaCard);
 
@@ -140,17 +146,17 @@ async function selectCategory(catObj) {
   emptyNotice.style.display = "none";
   contentArea.style.display = "block";
 
-  const isGodisnjaci = catObj.category.toUpperCase() === "GODIŠNJACI";
+  const isFlat = isFlatCategory(catObj.category);
   const controlsGrid = document.querySelector(".controls-grid");
   const pubField = pubSelect.closest(".field-group");
   const yearField = yearSelect.closest(".field-group");
 
-  // Za GODIŠNJAKE sakrij nepotrebne padajuće izbornike i prikaži sve PDF-ove direktno u popisu
-  if (isGodisnjaci) {
+  // Za GODIŠNJAKE i OSTALU GRAĐU sakrij izbornike publikacije i godine te prikaži sve PDF-ove direktno u popisu
+  if (isFlat) {
     if (pubField) pubField.style.display = "none";
     if (yearField) yearField.style.display = "none";
     if (controlsGrid) controlsGrid.classList.add("compact");
-    await renderGodisnjaciList(catObj);
+    await renderFlatCategoryList(catObj);
     return;
   } else {
     if (pubField) pubField.style.display = "";
@@ -185,14 +191,14 @@ async function selectCategory(catObj) {
   handlePublicationChange();
 }
 
-async function renderGodisnjaciList(catObj) {
+async function renderFlatCategoryList(catObj) {
   const pubDirectory = document.getElementById("pubDirectory");
   const infoBox = document.getElementById("pubInfoBox");
   const infoTitle = document.getElementById("pubInfoTitle");
   const infoContent = document.getElementById("pubInfoContent");
 
   pubDirectory.innerHTML =
-    '<div style="color: var(--text-muted); padding: 0.4rem;">Učitavanje godišnjaka...</div>';
+    '<div style="color: var(--text-muted); padding: 0.4rem;">Učitavanje izdanja...</div>';
   issueSelect.innerHTML = "";
   issueSelect.disabled = true;
   openPdfBtn.disabled = true;
@@ -216,7 +222,7 @@ async function renderGodisnjaciList(catObj) {
       return;
     }
 
-    const selectGodisnjak = (file) => {
+    const selectFlatFile = (file) => {
       document
         .querySelectorAll("#pubDirectory .pub-directory-item")
         .forEach((el) => {
@@ -225,7 +231,6 @@ async function renderGodisnjaciList(catObj) {
       issueSelect.value = file.url;
       openPdfBtn.disabled = false;
 
-      // Ako postoji opis za odabrani godišnjak u fallbackDescriptions, prikaži ga
       const infoData = getFallbackInfo(file.name);
       if (infoBox && infoTitle && infoContent) {
         if (infoData && infoData.descriptionHtml) {
@@ -243,7 +248,7 @@ async function renderGodisnjaciList(catObj) {
       dirItem.className = "pub-directory-item" + (idx === 0 ? " selected" : "");
       dirItem.dataset.url = file.url;
       dirItem.innerHTML = `<span>•</span> ${file.name}`;
-      dirItem.addEventListener("click", () => selectGodisnjak(file));
+      dirItem.addEventListener("click", () => selectFlatFile(file));
       pubDirectory.appendChild(dirItem);
 
       const opt = document.createElement("option");
@@ -253,33 +258,13 @@ async function renderGodisnjaciList(catObj) {
     });
 
     issueSelect.disabled = false;
-    selectGodisnjak(allFiles[0]);
+    selectFlatFile(allFiles[0]);
   } catch (err) {
-    console.error("Greška pri učitavanju godišnjaka:", err);
+    console.error("Greška pri učitavanju građe:", err);
     pubDirectory.innerHTML =
-      '<div style="color: #dc2626; padding: 0.4rem;">Greška pri učitavanju popisa godišnjaka.</div>';
+      '<div style="color: #dc2626; padding: 0.4rem;">Greška pri učitavanju popisa građe.</div>';
   }
 }
-
-pubSelect.addEventListener("change", handlePublicationChange);
-yearSelect.addEventListener("change", handleYearChange);
-issueSelect.addEventListener("change", () => {
-  if (
-    currentCategory &&
-    currentCategory.category.toUpperCase() === "GODIŠNJACI"
-  ) {
-    document
-      .querySelectorAll("#pubDirectory .pub-directory-item")
-      .forEach((el) => {
-        el.classList.toggle("selected", el.dataset.url === issueSelect.value);
-      });
-  }
-});
-openPdfBtn.addEventListener("click", () => {
-  if (issueSelect.value) {
-    window.open(issueSelect.value, "_blank");
-  }
-});
 
 function handlePublicationChange() {
   const selectedPubName = pubSelect.value;
@@ -295,13 +280,10 @@ function handlePublicationChange() {
   const infoTitle = document.getElementById("pubInfoTitle");
   const infoContent = document.getElementById("pubInfoContent");
 
-  // Koristi pubObj.info samo ako stvarno ima descriptionHtml, inače uzmi fallback
   const infoData =
     pubObj && pubObj.info && pubObj.info.descriptionHtml
       ? pubObj.info
       : getFallbackInfo(selectedPubName);
-
-  console.log("Odabrano:", selectedPubName, "| Opis pronađen:", !!infoData);
 
   if (infoBox && infoTitle && infoContent) {
     if (infoData && infoData.descriptionHtml) {
@@ -370,6 +352,15 @@ async function handleYearChange() {
 
 pubSelect.addEventListener("change", handlePublicationChange);
 yearSelect.addEventListener("change", handleYearChange);
+issueSelect.addEventListener("change", () => {
+  if (currentCategory && isFlatCategory(currentCategory.category)) {
+    document
+      .querySelectorAll("#pubDirectory .pub-directory-item")
+      .forEach((el) => {
+        el.classList.toggle("selected", el.dataset.url === issueSelect.value);
+      });
+  }
+});
 openPdfBtn.addEventListener("click", () => {
   if (issueSelect.value) {
     window.open(issueSelect.value, "_blank");

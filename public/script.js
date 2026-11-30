@@ -1,6 +1,7 @@
 const FLAT_CATEGORIES = ["GODIŠNJACI", "OSTALA GRAĐA"];
 const FLAT_PLACEHOLDER = "Svi brojevi";
 
+// Fallback povijesni opisi ako publikacija nije pronađena u descriptions.json
 const FALLBACK_DESCRIPTIONS = {
   "nasa sloga": {
     title: "Naša sloga (1870. – 1915.)",
@@ -44,6 +45,7 @@ const FALLBACK_DESCRIPTIONS = {
   },
 };
 
+// Ikone za kartice kategorija
 const CATEGORY_ICONS = {
   NOVINE: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
   ČASOPISI: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
@@ -55,6 +57,7 @@ let archiveData = [];
 let currentCategoryObj = null;
 let currentPublicationObj = null;
 
+// Normalizacija teksta za pretragu fallback opisa
 function normalizeKey(str) {
   return (str || "")
     .toLowerCase()
@@ -90,6 +93,7 @@ function cleanDisplayName(file) {
   return raw.replace(/(\.+pdf)+$/i, "");
 }
 
+// Navigacija između sekcija (Početna, O projektu, Novosti, Kontakt...)
 function showView(viewId) {
   document.querySelectorAll(".view-section").forEach((sec) => {
     sec.classList.remove("active");
@@ -113,36 +117,22 @@ function showView(viewId) {
 
 window.showView = showView;
 
+// Inicijalizacija aplikacije nakon učitavanja DOM-a
 document.addEventListener("DOMContentLoaded", () => {
-  const controlsGrid =
-    document.getElementById("controlsGrid") ||
-    document.querySelector(".controls-grid");
-  const gridSelects = controlsGrid
-    ? Array.from(controlsGrid.querySelectorAll("select"))
-    : [];
-
-  const pubSelect =
-    document.getElementById("pubSelect") || gridSelects[0] || null;
-  const yearSelect =
-    document.getElementById("yearSelect") || gridSelects[1] || null;
-  const issueSelect =
-    document.getElementById("issueSelect") ||
-    document.getElementById("pdfSelect") ||
-    document.getElementById("numberSelect") ||
-    gridSelects[gridSelects.length - 1] ||
-    null;
-
+  const pubSelect = document.getElementById("pubSelect");
+  const yearSelect = document.getElementById("yearSelect");
+  const issueSelect = document.getElementById("issueSelect");
   const openBtn =
-    document.getElementById("openBtn") ||
-    document.querySelector(".btn-open") ||
-    (controlsGrid ? controlsGrid.querySelector("button") : null);
-
+    document.getElementById("openBtn") || document.querySelector(".btn-open");
   const pubDirectory =
     document.getElementById("pubDirectory") ||
     document.querySelector(".pub-directory");
   const categoriesGrid =
     document.getElementById("categoriesGrid") ||
     document.querySelector(".categories-grid");
+  const controlsGrid =
+    document.getElementById("controlsGrid") ||
+    document.querySelector(".controls-grid");
   const panelTitle =
     document.getElementById("panelTitle") ||
     document.querySelector(".panel-header h2");
@@ -153,37 +143,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const pubFieldGroup = pubSelect ? pubSelect.closest(".field-group") : null;
   const yearFieldGroup = yearSelect ? yearSelect.closest(".field-group") : null;
 
-  function setOpenButtonEnabled(enabled) {
-    if (!openBtn) return;
-    openBtn.disabled = !enabled;
-    if (enabled) {
-      openBtn.removeAttribute("disabled");
-    } else {
-      openBtn.setAttribute("disabled", "disabled");
-    }
-  }
-
-  function openSelectedPdf() {
-    if (issueSelect && issueSelect.value) {
-      window.open(issueSelect.value, "_blank", "noopener");
-    }
-  }
-
-  window.openSelectedPdf = openSelectedPdf;
-  window.openPdf = openSelectedPdf;
-  window.openDocument = openSelectedPdf;
-
-  if (openBtn) {
-    openBtn.onclick = openSelectedPdf;
-  }
-
+  // Povezivanje navigacijskih gumba
   document.querySelectorAll("nav button").forEach((btn) => {
-    const targetView = btn.dataset.view || btn.dataset.section;
-    if (targetView) {
-      btn.addEventListener("click", () => showView(targetView));
-    }
+    btn.addEventListener("click", () => {
+      const targetView = btn.dataset.view || btn.dataset.section;
+      if (targetView) showView(targetView);
+    });
   });
 
+  // Prikaz povijesnog opisa publikacije ili kategorije
   function renderInfoBox(pubObj, titleFallback) {
     if (!pubInfoBox) return;
     const resolved = resolvePublicationInfo(pubObj, titleFallback);
@@ -200,12 +168,25 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
+  // Otvaranje odabranog PDF-a u novoj kartici
+  function openSelectedPdf() {
+    if (issueSelect && issueSelect.value) {
+      window.open(issueSelect.value, "_blank", "noopener");
+    }
+  }
+
+  if (openBtn) {
+    openBtn.addEventListener("click", openSelectedPdf);
+  }
+
+  // Sinkronizacija odabira u ravnom popisu (GODIŠNJACI / OSTALA GRAĐA)
   function selectFlatItem(url, shouldScroll = false) {
     if (issueSelect) {
       issueSelect.value = url;
     }
-    setOpenButtonEnabled(Boolean(url));
-
+    if (openBtn) {
+      openBtn.disabled = !url;
+    }
     if (pubDirectory) {
       pubDirectory.querySelectorAll(".pub-directory-item").forEach((el) => {
         const isMatch = el.dataset.url === url;
@@ -217,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Učitavanje ravnog popisa PDF-ova (za GODIŠNJACI i OSTALA GRAĐA)
   async function loadFlatCategoryFiles(categoryName, pubObj) {
     if (pubDirectory) {
       pubDirectory.innerHTML =
@@ -226,7 +208,10 @@ document.addEventListener("DOMContentLoaded", () => {
       issueSelect.innerHTML = '<option value="">Učitavanje...</option>';
       issueSelect.disabled = true;
     }
-    setOpenButtonEnabled(false);
+    if (openBtn) {
+      openBtn.disabled = true;
+    }
+
     renderInfoBox(pubObj, categoryName);
 
     try {
@@ -277,10 +262,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (issueSelect) {
         issueSelect.disabled = false;
-        issueSelect.removeAttribute("disabled");
         issueSelect.value = files[0].url;
       }
-      setOpenButtonEnabled(true);
+      if (openBtn) {
+        openBtn.disabled = false;
+      }
     } catch (err) {
       console.error("Greška pri dohvaćanju ravne kategorije:", err);
       if (pubDirectory) {
@@ -290,6 +276,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Promjena godine za standardne kategorije (NOVINE / ČASOPISI)
   async function handleYearChange() {
     if (!currentCategoryObj || !currentPublicationObj || !yearSelect) return;
 
@@ -300,7 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
       issueSelect.innerHTML = '<option value="">Učitavanje brojeva...</option>';
       issueSelect.disabled = true;
     }
-    setOpenButtonEnabled(false);
+    if (openBtn) {
+      openBtn.disabled = true;
+    }
 
     try {
       const url = `/api/archive/${encodeURIComponent(currentCategoryObj.category)}/${encodeURIComponent(currentPublicationObj.name)}/${encodeURIComponent(selectedYear)}`;
@@ -324,9 +313,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       issueSelect.disabled = false;
-      issueSelect.removeAttribute("disabled");
-      issueSelect.value = files[0].url;
-      setOpenButtonEnabled(true);
+      if (openBtn) {
+        openBtn.disabled = false;
+      }
     } catch (err) {
       console.error("Greška pri dohvaćanju brojeva:", err);
       if (issueSelect) {
@@ -336,6 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Odabir pojedine publikacije (NOVINE / ČASOPISI)
   function selectPublication(pubName) {
     if (!currentCategoryObj) return;
     const pubObj = currentCategoryObj.publications.find(
@@ -366,40 +356,30 @@ document.addEventListener("DOMContentLoaded", () => {
         yearSelect.appendChild(opt);
       });
       yearSelect.disabled = pubObj.years.length === 0;
-      if (pubObj.years.length > 0) {
-        yearSelect.removeAttribute("disabled");
-      }
     }
 
     handleYearChange();
   }
 
+  // Odabir jedne od 4 glavne kategorije
   function selectCategory(categoryName) {
-    const catObj = archiveData.find(
-      (c) => c.category.toUpperCase() === categoryName.toUpperCase(),
-    );
+    const catObj = archiveData.find((c) => c.category === categoryName);
     if (!catObj) return;
 
     currentCategoryObj = catObj;
     currentPublicationObj = null;
 
-    document.querySelectorAll(".category-card").forEach((card) => {
-      const cardCat =
-        card.dataset.category ||
-        (card.querySelector(".cat-title")
-          ? card.querySelector(".cat-title").textContent.trim()
-          : "");
-      card.classList.toggle(
-        "active",
-        cardCat.toUpperCase() === catObj.category.toUpperCase(),
-      );
-    });
-
-    if (panelTitle) {
-      panelTitle.textContent = `Digitalizirana građa – ${catObj.category}`;
+    if (categoriesGrid) {
+      categoriesGrid.querySelectorAll(".category-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.category === categoryName);
+      });
     }
 
-    const isFlat = FLAT_CATEGORIES.includes(catObj.category.toUpperCase());
+    if (panelTitle) {
+      panelTitle.textContent = `Digitalizirana građa – ${categoryName}`;
+    }
+
+    const isFlat = FLAT_CATEGORIES.includes(categoryName);
 
     if (isFlat) {
       if (controlsGrid) controlsGrid.classList.add("compact");
@@ -407,10 +387,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (yearFieldGroup) yearFieldGroup.style.display = "none";
 
       const flatPubObj = catObj.publications[0] || null;
-      loadFlatCategoryFiles(catObj.category, flatPubObj);
+      loadFlatCategoryFiles(categoryName, flatPubObj);
       return;
     }
 
+    // Standardni prikaz (NOVINE, ČASOPISI)
     if (controlsGrid) controlsGrid.classList.remove("compact");
     if (pubFieldGroup) pubFieldGroup.style.display = "block";
     if (yearFieldGroup) yearFieldGroup.style.display = "block";
@@ -425,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
       issueSelect.innerHTML = "";
       issueSelect.disabled = true;
     }
-    setOpenButtonEnabled(false);
+    if (openBtn) openBtn.disabled = true;
 
     if (!catObj.publications || catObj.publications.length === 0) {
       if (pubDirectory) {
@@ -455,15 +436,11 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    if (pubSelect) {
-      pubSelect.disabled = false;
-      pubSelect.removeAttribute("disabled");
-    }
+    if (pubSelect) pubSelect.disabled = false;
     selectPublication(catObj.publications[0].name);
   }
 
-  window.selectCategory = selectCategory;
-
+  // Event listeneri na select izbornicima
   if (pubSelect) {
     pubSelect.addEventListener("change", (e) => {
       selectPublication(e.target.value);
@@ -478,18 +455,20 @@ document.addEventListener("DOMContentLoaded", () => {
     issueSelect.addEventListener("change", (e) => {
       if (
         currentCategoryObj &&
-        FLAT_CATEGORIES.includes(currentCategoryObj.category.toUpperCase())
+        FLAT_CATEGORIES.includes(currentCategoryObj.category)
       ) {
         selectFlatItem(e.target.value, true);
-      } else {
-        setOpenButtonEnabled(Boolean(e.target.value));
+      } else if (openBtn) {
+        openBtn.disabled = !e.target.value;
       }
     });
   }
 
+  // Iscrtavanje kartica kategorija i statistike
   function renderCategoriesAndStats(data) {
     archiveData = data.categories || [];
 
+    // Ažuriranje statistike
     const statPubsEl =
       document.getElementById("statPublications") ||
       document.querySelectorAll(".stat-number")[0];
@@ -504,37 +483,39 @@ document.addEventListener("DOMContentLoaded", () => {
       statIssuesEl.textContent = data.stats.issues ?? 0;
     }
 
-    if (categoriesGrid) {
-      categoriesGrid.innerHTML = "";
+    if (!categoriesGrid) return;
+    categoriesGrid.innerHTML = "";
 
-      archiveData.forEach((catObj, idx) => {
-        const isFlat = FLAT_CATEGORIES.includes(catObj.category.toUpperCase());
-        const countText = isFlat
-          ? "Pojedinačna izdanja i zbirke"
-          : `${catObj.publications.length} publikacija`;
+    archiveData.forEach((catObj, idx) => {
+      const isFlat = FLAT_CATEGORIES.includes(catObj.category);
+      const countText = isFlat
+        ? "Pojedinačna izdanja i zbirke"
+        : `${catObj.publications.length} ${
+            catObj.publications.length === 1 ? "publikacija" : "publikacija"
+          }`;
 
-        const card = document.createElement("div");
-        card.className = "category-card" + (idx === 0 ? " active" : "");
-        card.dataset.category = catObj.category;
-        card.innerHTML = `
-          <div class="cat-icon">
-            ${CATEGORY_ICONS[catObj.category.toUpperCase()] || CATEGORY_ICONS["OSTALA GRAĐA"]}
-          </div>
-          <div>
-            <div class="cat-title">${catObj.category}</div>
-            <div class="cat-count">${countText}</div>
-          </div>
-        `;
-        card.addEventListener("click", () => selectCategory(catObj.category));
-        categoriesGrid.appendChild(card);
-      });
-    }
+      const card = document.createElement("div");
+      card.className = "category-card" + (idx === 0 ? " active" : "");
+      card.dataset.category = catObj.category;
+      card.innerHTML = `
+        <div class="cat-icon">
+          ${CATEGORY_ICONS[catObj.category] || CATEGORY_ICONS["OSTALA GRAĐA"]}
+        </div>
+        <div>
+          <div class="cat-title">${catObj.category}</div>
+          <div class="cat-count">${countText}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => selectCategory(catObj.category));
+      categoriesGrid.appendChild(card);
+    });
 
     if (archiveData.length > 0) {
       selectCategory(archiveData[0].category);
     }
   }
 
+  // Početno učitavanje arhive s poslužitelja
   fetch("/api/archive")
     .then((res) => {
       if (!res.ok) throw new Error("Neuspješno dohvaćanje arhive.");

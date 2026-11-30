@@ -9,7 +9,7 @@ const DATA_DIR = path.join(__dirname, "Ino_skinuto");
 const DESC_FILE = path.join(__dirname, "descriptions.json");
 
 const DEFAULT_CATEGORIES = ["NOVINE", "ČASOPISI", "GODIŠNJACI", "OSTALA GRAĐA"];
-const FLAT_CATEGORIES = ["GODIŠNJACI", "OSTALA GRAĐA"];
+const FLAT_CATEGORIES = ["GODIŠNJACI"];
 const FLAT_PLACEHOLDER = "Svi brojevi";
 
 app.use(express.static(path.join(__dirname, "public")));

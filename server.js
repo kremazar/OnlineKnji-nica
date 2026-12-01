@@ -37,6 +37,7 @@ app.use(
           "https://fonts.googleapis.com",
         ],
         "font-src": ["'self'", "https://fonts.gstatic.com"],
+        "upgrade-insecure-requests": null,
       },
     },
     crossOriginEmbedderPolicy: false,

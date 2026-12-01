@@ -45,6 +45,19 @@ function getFallbackInfo(pubName) {
   return null;
 }
 
+// Popis se gradi preko textContent kako nazivi s diska ne bi bili izvršeni kao HTML
+function setBulletText(el, text) {
+  const bullet = document.createElement("span");
+  bullet.textContent = "•";
+  el.replaceChildren(bullet, ` ${text}`);
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
 function switchTab(tabId) {
   document
     .querySelectorAll(".view-section")
@@ -61,8 +74,7 @@ function switchTab(tabId) {
 
 async function init() {
   try {
-    const res = await fetch("/api/archive");
-    const data = await res.json();
+    const data = await fetchJson("/api/archive");
     archiveData = data.categories || data;
 
     if (data.stats && data.stats.issues > 0) {
@@ -94,10 +106,11 @@ function renderCategoryCards() {
     homeCard.innerHTML = `
       <div>
         <div class="cat-icon">${iconSvg}</div>
-        <div class="cat-title">${catObj.category}</div>
+        <div class="cat-title"></div>
       </div>
       <div class="cat-count">${countText}</div>
     `;
+    homeCard.querySelector(".cat-title").textContent = catObj.category;
     homeCard.addEventListener("click", () => {
       switchTab("gradja");
       selectCategory(catObj);
@@ -110,10 +123,11 @@ function renderCategoryCards() {
     gradjaCard.innerHTML = `
       <div>
         <div class="cat-icon">${iconSvg}</div>
-        <div class="cat-title">${catObj.category}</div>
+        <div class="cat-title"></div>
       </div>
       <div class="cat-count">${countText}</div>
     `;
+    gradjaCard.querySelector(".cat-title").textContent = catObj.category;
     gradjaCard.addEventListener("click", () => selectCategory(catObj));
     gradjaContainer.appendChild(gradjaCard);
 
@@ -175,7 +189,7 @@ async function selectCategory(catObj) {
     const dirItem = document.createElement("div");
     dirItem.className = "pub-directory-item";
     dirItem.dataset.pub = pub.name;
-    dirItem.innerHTML = `<span>•</span> ${displayTitle}`;
+    setBulletText(dirItem, displayTitle);
     dirItem.addEventListener("click", () => {
       pubSelect.value = pub.name;
       handlePublicationChange();
@@ -209,8 +223,7 @@ async function renderFlatCategoryList(catObj) {
     for (const pub of catObj.publications) {
       for (const year of pub.years) {
         const url = `/api/archive/${encodeURIComponent(catObj.category)}/${encodeURIComponent(pub.name)}/${encodeURIComponent(year)}`;
-        const res = await fetch(url);
-        const files = await res.json();
+        const files = await fetchJson(url);
         allFiles = allFiles.concat(files);
       }
     }
@@ -247,7 +260,7 @@ async function renderFlatCategoryList(catObj) {
       const dirItem = document.createElement("div");
       dirItem.className = "pub-directory-item" + (idx === 0 ? " selected" : "");
       dirItem.dataset.url = file.url;
-      dirItem.innerHTML = `<span>•</span> ${file.name}`;
+      setBulletText(dirItem, file.name);
       dirItem.addEventListener("click", () => selectFlatFile(file));
       pubDirectory.appendChild(dirItem);
 
@@ -326,8 +339,7 @@ async function handleYearChange() {
 
   try {
     const url = `/api/archive/${encodeURIComponent(currentCategory.category)}/${encodeURIComponent(pubName)}/${encodeURIComponent(year)}`;
-    const res = await fetch(url);
-    const files = await res.json();
+    const files = await fetchJson(url);
 
     issueSelect.innerHTML = "";
     if (files.length === 0) {
@@ -363,8 +375,15 @@ issueSelect.addEventListener("change", () => {
 });
 openPdfBtn.addEventListener("click", () => {
   if (issueSelect.value) {
-    window.open(issueSelect.value, "_blank");
+    window.open(issueSelect.value, "_blank", "noopener");
   }
 });
+
+document.querySelectorAll("[data-tab]").forEach((el) =>
+  el.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchTab(el.dataset.tab);
+  }),
+);
 
 init();

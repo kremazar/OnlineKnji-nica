@@ -16,62 +16,29 @@
     <header>
       <div class="top-bar">
         <div class="top-bar-inner">
-          <a
-            href="#"
-            class="brand-logo"
-            onclick="
-              switchTab('pocetna');
-              return false;
-            "
-          >
+          <a href="#" class="brand-logo" data-tab="pocetna">
             <span>INO</span> Istarske Novine Online
           </a>
           <nav>
             <ul>
               <li>
-                <button
-                  class="nav-btn active"
-                  data-tab="pocetna"
-                  onclick="switchTab('pocetna')"
-                >
+                <button class="nav-btn active" data-tab="pocetna">
                   Početna
                 </button>
               </li>
               <li>
-                <button
-                  class="nav-btn"
-                  data-tab="projekt"
-                  onclick="switchTab('projekt')"
-                >
-                  O projektu
-                </button>
+                <button class="nav-btn" data-tab="projekt">O projektu</button>
               </li>
               <li>
-                <button
-                  class="nav-btn"
-                  data-tab="gradja"
-                  onclick="switchTab('gradja')"
-                >
+                <button class="nav-btn" data-tab="gradja">
                   Digitalizirana građa
                 </button>
               </li>
               <li>
-                <button
-                  class="nav-btn"
-                  data-tab="novosti"
-                  onclick="switchTab('novosti')"
-                >
-                  Novosti
-                </button>
+                <button class="nav-btn" data-tab="novosti">Novosti</button>
               </li>
               <li>
-                <button
-                  class="nav-btn"
-                  data-tab="kontakt"
-                  onclick="switchTab('kontakt')"
-                >
-                  Kontakt
-                </button>
+                <button class="nav-btn" data-tab="kontakt">Kontakt</button>
               </li>
             </ul>
           </nav>
@@ -112,7 +79,7 @@
                 čitaonica starih novina i publikacija...
               </p>
             </div>
-            <button class="btn-outline" onclick="switchTab('projekt')">
+            <button class="btn-outline" data-tab="projekt">
               Više informacija
             </button>
           </div>
@@ -124,7 +91,7 @@
                 časopisi, godišnjaci i ostala građa...
               </p>
             </div>
-            <button class="btn-outline" onclick="switchTab('gradja')">
+            <button class="btn-outline" data-tab="gradja">
               Više informacija
             </button>
           </div>
@@ -136,7 +103,7 @@
                 izdanjima, godinama i brojevima...
               </p>
             </div>
-            <button class="btn-outline" onclick="switchTab('gradja')">
+            <button class="btn-outline" data-tab="gradja">
               Otvori čitaonicu
             </button>
           </div>
@@ -148,7 +115,7 @@
                 bilo kakvih pitanja, slobodno nam se obratite...
               </p>
             </div>
-            <button class="btn-outline" onclick="switchTab('kontakt')">
+            <button class="btn-outline" data-tab="kontakt">
               Više informacija
             </button>
           </div>
@@ -356,8 +323,19 @@
           </p>
           <p>
             <strong>Mrežne stranice:</strong>
-            <a href="https://www.skpu.hr/" target="_blank">www.skpu.hr</a> |
-            <a href="https://www.ino.com.hr/" target="_blank">www.ino.com.hr</a>
+            <a
+              href="https://www.skpu.hr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >www.skpu.hr</a
+            >
+            |
+            <a
+              href="https://www.ino.com.hr/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >www.ino.com.hr</a
+            >
           </p>
           <p>
             Ukoliko imate bilo kakvih pitanja, nejasnoća ili prijedloga suradnje
@@ -370,7 +348,7 @@
 
     <footer>
       Copyright ©
-      <a href="http://www.skpu.hr/" target="_blank"
+      <a href="https://www.skpu.hr/" target="_blank" rel="noopener noreferrer"
         >Sveučilište Jurja Dobrile u Puli - Sveučilišna knjižnica</a
       >
       • Projekt INO – Istarske novine online

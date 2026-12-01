@@ -3,355 +3,345 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>INO - Istarske novine online | Sveučilišna knjižnica u Puli</title>
+    <title>Digitalna knjižnica | Sveučilišna knjižnica u Puli</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="style.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <div class="top-bar">
-        <div class="top-bar-inner">
-          <a href="#" class="brand-logo" data-tab="pocetna">
-            <span>INO</span> Istarske Novine Online
-          </a>
-          <nav>
-            <ul>
-              <li>
-                <button class="nav-btn active" data-tab="pocetna">
-                  Početna
-                </button>
-              </li>
-              <li>
-                <button class="nav-btn" data-tab="projekt">O projektu</button>
-              </li>
-              <li>
-                <button class="nav-btn" data-tab="gradja">
-                  Digitalizirana građa
-                </button>
-              </li>
-              <li>
-                <button class="nav-btn" data-tab="novosti">Novosti</button>
-              </li>
-              <li>
-                <button class="nav-btn" data-tab="kontakt">Kontakt</button>
-              </li>
-            </ul>
-          </nav>
-        </div>
-      </div>
-      <div class="hero-inner">
-        <div class="institution-tag">
-          Sveučilište Jurja Dobrile u Puli • Sveučilišna knjižnica u Puli
-        </div>
-        <h1>Prva Istarska virtualna čitaonica</h1>
-        <p>
-          digitaliziranih starih Istarskih novina i publikacija (19. i prva
-          polovina 20. stoljeća)
-        </p>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a href="#pocetna" class="logo">
+          <img
+            src="img/logo-skpu-bijeli.png"
+            width="300"
+            height="83"
+            alt="Sveučilišna knjižnica u Puli – početna"
+          />
+        </a>
+        <nav aria-label="Glavna navigacija">
+          <a href="#zbirke" data-nav="zbirke">Zbirke</a>
+          <a href="#projekt" data-nav="projekt">O projektu</a>
+          <a href="#kontakt" data-nav="kontakt">Kontakt</a>
+        </nav>
       </div>
     </header>
 
-    <main>
-      <!-- 1. POČETNA -->
-      <section id="tab-pocetna" class="view-section active">
-        <div class="section-header">
-          <h2>Dobrodošli na stranice projekta INO</h2>
-          <hr />
-          <p>
-            Na stranicama koje slijede predstavit ćemo Vam projekt Istarske
-            novine online (INO), kojim su predstavljene digitalizirane stare
-            novine koje su izlazile u Istri u drugoj polovini 19. st. i u prvoj
-            polovini 20. stoljeća.
-          </p>
-        </div>
+    <div class="hero" id="hero">
+      <div class="wrap">
+        <h1>Digitalna knjižnica</h1>
+        <p>Digitalizirana građa Sveučilišne knjižnice u Puli</p>
+        <form id="searchForm" class="search" role="search">
+          <label class="search-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15.5 15.5 6 6" />
+            </svg>
+            <span class="sr-only">Pretraži digitaliziranu građu</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Pretraži digitaliziranu građu"
+              autocomplete="off"
+            />
+          </label>
+          <button type="submit">Pretraži</button>
+        </form>
+      </div>
+    </div>
 
-        <div class="info-boxes-grid">
-          <div class="info-box">
-            <div>
-              <h3>O projektu</h3>
-              <p>
-                Projektom "Istarske novine online (INO)" ostvarena je virtualna
-                čitaonica starih novina i publikacija...
-              </p>
-            </div>
-            <button class="btn-outline" data-tab="projekt">
-              Više informacija
-            </button>
-          </div>
-          <div class="info-box">
-            <div>
-              <h3>Digitalizirana građa</h3>
-              <p>
-                U sklopu projekta INO digitalizirana je stara građa: novine,
-                časopisi, godišnjaci i ostala građa...
-              </p>
-            </div>
-            <button class="btn-outline" data-tab="gradja">
-              Više informacija
-            </button>
-          </div>
-          <div class="info-box">
-            <div>
-              <h3>Pretraživanje</h3>
-              <p>
-                Pretraživanje digitalizirane građe moguće je prema kategorijama,
-                izdanjima, godinama i brojevima...
-              </p>
-            </div>
-            <button class="btn-outline" data-tab="gradja">
-              Otvori čitaonicu
-            </button>
-          </div>
-          <div class="info-box">
-            <div>
-              <h3>Kontaktirajte nas</h3>
-              <p>
-                Kontakt s Vama nam je od izuzetne važnosti, te ukoliko imate
-                bilo kakvih pitanja, slobodno nam se obratite...
-              </p>
-            </div>
-            <button class="btn-outline" data-tab="kontakt">
-              Više informacija
-            </button>
-          </div>
-        </div>
-
-        <div class="stats-bar">
-          <div>
-            <span class="stat-number" id="statPubs">578</span>
-            <span class="stat-title">Digitaliziranih izdanja / naslova</span>
-          </div>
-          <div>
-            <span class="stat-number" id="statIssues">103.578</span>
-            <span class="stat-title">Dostupnih PDF brojeva / dokumenata</span>
-          </div>
-          <div>
-            <span class="stat-number">4</span>
-            <span class="stat-title">Kategorije arhivske građe</span>
-          </div>
-          <div>
-            <span class="stat-number">1846.–1963.</span>
-            <span class="stat-title">Vremenski raspon građe</span>
-          </div>
-        </div>
-
-        <div class="section-header">
-          <h2>Digitalizirana građa</h2>
-          <hr />
-          <p>
-            Odaberite ciljanu kategoriju digitalizirane građe za pregled
-            naslova, povijesnih bilješki i PDF izdanja
-          </p>
-        </div>
-
-        <div id="homeCategoriesContainer" class="categories-grid"></div>
-      </section>
-
-      <!-- 2. DIGITALIZIRANA GRAĐA (Čitaonica + Opisi novina) -->
-      <section id="tab-gradja" class="view-section">
-        <div class="section-header">
-          <h2>Digitalizirana građa</h2>
-          <hr />
-          <p>
-            Odaberite vrstu građe, zatim željeni naslov kako biste pročitali
-            povijesni pregled publikacije te odabrali godinu i broj izdanja u
-            PDF formatu.
-          </p>
-        </div>
-
-        <div id="gradjaCategoriesContainer" class="categories-grid"></div>
-
-        <div id="browserPanel" class="browser-panel">
-          <div class="panel-header">
-            <h2 id="selectedCategoryTitle">Digitalizirana građa - NOVINE</h2>
-          </div>
-
-          <div id="emptyNotice" class="empty-notice" style="display: none">
-            Trenutno nema učitanih publikacija u ovoj kategoriji. Dodajte mape s
-            publikacijama u direktorij arhivske građe.
-          </div>
-
-          <div id="categoryContentArea">
-            <!-- Popis svih publikacija u odabranoj kategoriji (kao na ino.com.hr) -->
-            <div id="pubDirectory" class="pub-directory"></div>
-
-            <!-- Povijesni opis odabrane publikacije (kao na /digitalizirana-gradja/info/...) -->
-            <div
-              id="pubInfoBox"
-              style="
-                display: none;
-                margin-top: 20px;
-                padding: 16px;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-                background: #fafafa;
-              "
-            >
-              <h3 id="pubInfoTitle" style="margin-top: 0"></h3>
-              <div id="pubInfoContent"></div>
-            </div>
-
-            <!-- Odabir publikacije, godine i broja -->
-            <div class="controls-title">
-              Pregledavanje digitalizirane građe unutar sustava
-            </div>
-            <div class="controls-grid">
-              <div class="field-group">
-                <label for="pubSelect">1. Odaberite izdanje</label>
-                <select id="pubSelect"></select>
-              </div>
-
-              <div class="field-group">
-                <label for="yearSelect">2. Odaberite godinu</label>
-                <select id="yearSelect" disabled></select>
-              </div>
-
-              <div class="field-group">
-                <label for="issueSelect">3. Odaberite broj</label>
-                <select id="issueSelect" disabled></select>
-              </div>
-
-              <button id="openPdfBtn" class="btn-open" disabled>
-                Prikaži izdanje (PDF)
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. O PROJEKTU -->
-      <section id="tab-projekt" class="view-section">
-        <div class="section-header">
-          <h2>Projekt – Istarske novine online (INO)</h2>
-          <hr />
-          <p>Virtualna čitaonica starih novina Sveučilišne knjižnice u Puli</p>
-        </div>
-        <div class="article-card">
-          <h3>O projektu</h3>
-          <p>
-            Projektom
-            <strong
-              >"Istarske novine online / Istrian Newspapers Online"
-              (INO)</strong
-            >
-            ostvarena je virtualna čitaonica starih novina koje su izlazile u
-            Istri u drugoj polovini 19. stoljeća i u prvoj polovini 20.
-            stoljeća. Putem ove aplikacije korisnici mogu istraživati povijest
-            Istre na novinama objavljivanim na hrvatskom, talijanskom i
-            njemačkom jeziku.
-          </p>
-          <h3>Zašto smo pokrenuli projekt i digitalizirali građu?</h3>
-          <p>
-            Novinski fond Zavičajne zbirke <em>Histrica</em> Sveučilišne
-            knjižnice u Puli sadrži više od 420 naslova novina koje su izlazile
-            u Istri od 1808. do danas. Zbog rijetkosti starih istarskih novina i
-            ugroženosti izvornika te potrebe da ih se trajno zaštiti, Knjižnica
-            je 2005. godine započela sustavnu digitalizaciju mikrofilmova i
-            izvornika.
-          </p>
-          <h3>Ciljevi projekta INO</h3>
-          <ul>
+    <main class="wrap">
+      <!-- POČETNA + ZBIRKE -->
+      <section id="view-pocetna" class="view">
+        <div id="zbirke">
+          <h2 class="title">Zbirke</h2>
+          <ul class="collections">
             <li>
-              Zaštita vrijednih i rijetkih izvornika starih istarskih novina i
-              časopisa od daljnjeg propadanja uslijed čestog korištenja.
+              <a href="#gradja/NOVINE"
+                ><strong>INO</strong
+                ><small>Novine, zbornici i časopisi</small></a
+              >
             </li>
             <li>
-              Omogućavanje brzog i jednostavnog pristupa digitaliziranoj baštini
-              znanstvenicima, studentima, učenicima i široj javnosti.
+              <a href="#knjige"><strong>Knjige</strong></a>
             </li>
             <li>
-              Predstavljanje multikulturalne tiskane baštine Istre na hrvatskom,
-              talijanskom i njemačkom jeziku.
+              <a href="#rukopisi"><strong>Rukopisi</strong></a>
+            </li>
+            <li>
+              <a href="#fotografije"
+                ><strong>Fotografije i razglednice</strong></a
+              >
+            </li>
+            <li>
+              <a href="#gradja/OSTALA GRAĐA"><strong>Ostala građa</strong></a>
             </li>
           </ul>
-          <h3>Način pregledavanja i uvjeti korištenja</h3>
-          <p>
-            Građa je organizirana po vrsti (Novine, Časopisi, Godišnjaci, Ostala
-            građa), naslovu publikacije, godini izlaženja te pojedinom broju u
-            PDF formatu. Digitalizirana građa namijenjena je za osobnu,
-            znanstvenu i obrazovnu uporabu uz navođenje izvora (Sveučilišna
-            knjižnica u Puli – Projekt INO).
-          </p>
+        </div>
+
+        <div class="featured">
+          <button
+            type="button"
+            class="card-btn"
+            data-card="pola-arena"
+            aria-label="Uvećaj razglednicu Pola – Arena"
+          >
+            <img
+              src="img/pola-arena.webp"
+              width="1340"
+              height="787"
+              alt="Plava razglednica pulske Arene s brodovima u luci"
+            />
+          </button>
+          <div class="featured-text">
+            <p>Iz zbirke</p>
+            <h3>Pola – Arena</h3>
+            <button type="button" class="link" data-card="pola-arena">
+              Pogledaj razglednicu
+            </button>
+          </div>
+        </div>
+
+        <dl class="stats">
+          <div>
+            <dt>Digitaliziranih naslova</dt>
+            <dd id="statPubs">578</dd>
+          </div>
+          <div>
+            <dt>PDF brojeva i dokumenata</dt>
+            <dd id="statIssues">103.578</dd>
+          </div>
+          <div>
+            <dt>Vremenski raspon građe</dt>
+            <dd>1846.–1963.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ČITAONICA -->
+      <section id="view-gradja" class="view">
+        <h2 class="title" id="readerTitle">INO</h2>
+        <p class="lead" id="readerLead"></p>
+        <div id="categoryTabs" class="tabs"></div>
+
+        <p id="emptyNotice" class="notice" hidden></p>
+
+        <div id="reader" class="reader">
+          <div id="pubDirectory" class="directory"></div>
+          <div>
+            <div class="controls">
+              <label id="pubField"
+                >Izdanje<select id="pubSelect"></select
+              ></label>
+              <label id="yearField"
+                >Godina<select id="yearSelect" disabled></select
+              ></label>
+              <label>Broj<select id="issueSelect" disabled></select></label>
+              <button id="openPdfBtn" type="button" disabled>Otvori PDF</button>
+            </div>
+            <article id="pubInfoBox" class="info" hidden>
+              <h3 id="pubInfoTitle"></h3>
+              <div id="pubInfoContent"></div>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- 4. NOVOSTI -->
-      <section id="tab-novosti" class="view-section">
-        <div class="section-header">
-          <h2>Novosti</h2>
-          <hr />
-          <p>
-            Obavijesti o novim digitaliziranim izdanjima i nadogradnjama sustava
-          </p>
-        </div>
-        <div class="article-card">
-          <h3>Lokalni digitalni arhiv INO</h3>
-          <p>
-            Sustav je nadograđen novim sučeljem za brzo lokalno pregledavanje
-            svih preuzetih novina, časopisa, godišnjaka i ostale arhivske građe
-            uz pripadajuće povijesne opise svakog izdanja.
-          </p>
-          <h3>Nova web lokacija projekta INO</h3>
-          <p>
-            Redizajnirana i modernizirana web lokacija projekta INO nadopunjena
-            je digitaliziranim izdanjima istarskih novina i časopisa iz fonda
-            Zavičajne zbirke Histrica Sveučilišne knjižnice u Puli.
-          </p>
+      <!-- PRETRAGA -->
+      <section id="view-pretraga" class="view">
+        <h2 class="title">Rezultati pretrage</h2>
+        <p class="lead" id="searchStatus" aria-live="polite"></p>
+        <ul id="searchResults" class="results"></ul>
+      </section>
+
+      <!-- RAZGLEDNICE -->
+      <section id="view-fotografije" class="view">
+        <h2 class="title">Fotografije i razglednice</h2>
+        <p class="lead">
+          Pula na starim razglednicama. Odaberite sliku za veći prikaz.
+        </p>
+        <div class="gallery">
+          <figure>
+            <button type="button" class="card-btn" data-card="pola-arena">
+              <img
+                src="img/pola-arena.webp"
+                width="1340"
+                height="787"
+                alt="Pulska Arena s brodovima u luci"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Pola – Arena</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="card-btn" data-card="luka-riviera">
+              <img
+                src="img/luka-riviera.webp"
+                width="1340"
+                height="825"
+                alt="Jedrenjaci u luci ispred hotela Riviera"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Pola. Palasthotel Riviera von Seeseite</figcaption>
+          </figure>
+          <figure>
+            <button type="button" class="card-btn" data-card="dvojna-vrata">
+              <img
+                src="img/dvojna-vrata.webp"
+                width="1260"
+                height="722"
+                alt="Dvojna vrata s gimnazijom u pozadini"
+                loading="lazy"
+              />
+            </button>
+            <figcaption>Pola – Porta Gemini</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- 5. KONTAKT -->
-      <section id="tab-kontakt" class="view-section">
-        <div class="section-header">
-          <h2>Kontakt</h2>
-          <hr />
-          <p>Sveučilište Jurja Dobrile u Puli – Sveučilišna knjižnica u Puli</p>
+      <!-- U PRIPREMI -->
+      <section id="view-priprema" class="view">
+        <h2 class="title" id="soonTitle">Knjige</h2>
+        <p class="lead">
+          Ova zbirka je u pripremi. Dotad pregledajte
+          <a href="#gradja/NOVINE">novine, godišnjake i časopise</a>.
+        </p>
+      </section>
+
+      <!-- O PROJEKTU -->
+      <section id="view-projekt" class="view">
+        <h2 class="title">O projektu</h2>
+        <div class="article">
+          <div>
+            <h3>Istarske novine online (INO)</h3>
+            <p>
+              Projektom
+              <strong
+                >"Istarske novine online / Istrian Newspapers Online"
+                (INO)</strong
+              >
+              ostvarena je virtualna čitaonica starih novina koje su izlazile u
+              Istri u drugoj polovini 19. stoljeća i u prvoj polovini 20.
+              stoljeća. Putem ove aplikacije korisnici mogu istraživati povijest
+              Istre na novinama objavljivanim na hrvatskom, talijanskom i
+              njemačkom jeziku.
+            </p>
+            <h3>Zašto smo pokrenuli projekt i digitalizirali građu?</h3>
+            <p>
+              Novinski fond Zavičajne zbirke <em>Histrica</em> Sveučilišne
+              knjižnice u Puli sadrži više od 420 naslova novina koje su
+              izlazile u Istri od 1808. do danas. Zbog rijetkosti starih
+              istarskih novina i ugroženosti izvornika te potrebe da ih se
+              trajno zaštiti, Knjižnica je 2005. godine započela sustavnu
+              digitalizaciju mikrofilmova i izvornika.
+            </p>
+            <h3>Ciljevi projekta INO</h3>
+            <ul>
+              <li>
+                Zaštita vrijednih i rijetkih izvornika starih istarskih novina i
+                časopisa od daljnjeg propadanja uslijed čestog korištenja.
+              </li>
+              <li>
+                Omogućavanje brzog i jednostavnog pristupa digitaliziranoj
+                baštini znanstvenicima, studentima, učenicima i široj javnosti.
+              </li>
+              <li>
+                Predstavljanje multikulturalne tiskane baštine Istre na
+                hrvatskom, talijanskom i njemačkom jeziku.
+              </li>
+            </ul>
+            <h3>Način pregledavanja i uvjeti korištenja</h3>
+            <p>
+              Građa je organizirana po vrsti (Novine, Časopisi, Godišnjaci,
+              Ostala građa), naslovu publikacije, godini izlaženja te pojedinom
+              broju u PDF formatu. Digitalizirana građa namijenjena je za
+              osobnu, znanstvenu i obrazovnu uporabu uz navođenje izvora
+              (Sveučilišna knjižnica u Puli – Projekt INO).
+            </p>
+            <h3>Novosti</h3>
+            <h4>Lokalni digitalni arhiv INO</h4>
+            <p>
+              Sustav je nadograđen novim sučeljem za brzo lokalno pregledavanje
+              svih preuzetih novina, časopisa, godišnjaka i ostale arhivske
+              građe uz pripadajuće povijesne opise svakog izdanja.
+            </p>
+            <h4>Nova web lokacija projekta INO</h4>
+            <p>
+              Redizajnirana i modernizirana web lokacija projekta INO
+              nadopunjena je digitaliziranim izdanjima istarskih novina i
+              časopisa iz fonda Zavičajne zbirke Histrica Sveučilišne knjižnice
+              u Puli.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="img/dvojna-vrata.webp"
+              width="1260"
+              height="722"
+              alt="Stara razglednica Dvojnih vrata u Puli"
+              loading="lazy"
+            />
+            <figcaption>Pola – Porta Gemini</figcaption>
+          </figure>
         </div>
-        <div class="article-card">
-          <h3>Kontakt podaci</h3>
-          <p>
-            <strong>Ustanova:</strong> Sveučilište Jurja Dobrile u Puli –
-            Sveučilišna knjižnica u Puli
-          </p>
-          <p>
-            <strong>Adresa:</strong> Herkulov prolaz 1, 52100 Pula, Hrvatska
-          </p>
-          <p>
-            <strong>Mrežne stranice:</strong>
-            <a
-              href="https://www.skpu.hr/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >www.skpu.hr</a
-            >
-            |
-            <a
-              href="https://www.ino.com.hr/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >www.ino.com.hr</a
-            >
-          </p>
-          <p>
-            Ukoliko imate bilo kakvih pitanja, nejasnoća ili prijedloga suradnje
-            vezanih uz digitaliziranu građu, slobodno se obratite djelatnicima
-            Sveučilišne knjižnice u Puli.
-          </p>
+      </section>
+
+      <!-- KONTAKT -->
+      <section id="view-kontakt" class="view">
+        <h2 class="title">Kontakt</h2>
+        <div class="article">
+          <div>
+            <h3>Sveučilišna knjižnica u Puli</h3>
+            <p>
+              Sveučilište Jurja Dobrile u Puli<br />Herkulov prolaz 1, 52100
+              Pula, Hrvatska
+            </p>
+            <p>
+              <a
+                href="https://www.skpu.hr/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >www.skpu.unipu.hr</a
+              >
+            </p>
+            <p>
+              Ukoliko imate bilo kakvih pitanja, nejasnoća ili prijedloga
+              suradnje vezanih uz digitaliziranu građu, slobodno se obratite
+              djelatnicima Sveučilišne knjižnice u Puli.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="img/luka-riviera.webp"
+              width="1340"
+              height="825"
+              alt="Stara razglednica pulske luke i hotela Riviera"
+              loading="lazy"
+            />
+            <figcaption>Pola. Palasthotel Riviera von Seeseite</figcaption>
+          </figure>
         </div>
       </section>
     </main>
 
+    <dialog id="lightbox" aria-label="Razglednica">
+      <img id="lightboxImg" alt="" />
+      <form method="dialog"><button>Zatvori</button></form>
+    </dialog>
+
     <footer>
-      Copyright ©
-      <a href="https://www.skpu.hr/" target="_blank" rel="noopener noreferrer"
-        >Sveučilište Jurja Dobrile u Puli - Sveučilišna knjižnica</a
-      >
-      • Projekt INO – Istarske novine online
+      <div class="wrap">
+        ©
+        <a href="https://www.skpu.hr/" target="_blank" rel="noopener noreferrer"
+          >Sveučilište Jurja Dobrile u Puli – Sveučilišna knjižnica u Puli</a
+        >
+      </div>
     </footer>
     <script src="descriptions.js"></script>
     <script src="script.js"></script>

@@ -553,3 +553,223 @@ footer {
     padding-block: 0.7rem;
   }
 }
+
+/* ---------- Prilagodba uređajima ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+}
+/* Najmanje 16px sprječava automatsko zumiranje na iPhoneu */
+.controls select {
+  font-size: 1rem;
+}
+dialog img {
+  max-height: calc(100vh - 6rem);
+  max-height: calc(100dvh - 6rem);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Veliki monitori */
+@media (min-width: 1900px) {
+  html {
+    font-size: 112.5%;
+  }
+  .wrap {
+    max-width: 1800px;
+  }
+}
+
+/* Tableti */
+@media (min-width: 521px) and (max-width: 1100px) {
+  .featured {
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+  }
+  .featured > .card-btn {
+    flex: 1 1 55%;
+    width: auto;
+    min-width: 0;
+  }
+  .featured-text {
+    flex: 1 1 45%;
+    width: auto;
+    border-left: 1px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.5rem;
+  }
+}
+
+/* Mobiteli */
+@media (max-width: 600px) {
+  .logo {
+    margin-inline: auto;
+  }
+  nav {
+    width: 100%;
+  }
+  nav a {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 0.4rem;
+  }
+  nav a:first-child,
+  nav a:last-child {
+    padding-inline: 0.4rem;
+  }
+  .collections {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 0.75rem;
+  }
+  .collections li:first-child {
+    grid-column: 1 / -1;
+  }
+  .collections a,
+  .collections li:first-child a {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+  .collections strong {
+    font-size: 1.2rem;
+  }
+  .featured {
+    margin-block: 2rem;
+    gap: 1rem;
+  }
+  .featured-text {
+    font-size: 1.25rem;
+  }
+  .stats {
+    flex-direction: column;
+    gap: 0;
+    text-align: left;
+  }
+  .stats div {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.35rem;
+  }
+  .stats dd {
+    font-size: 1.4rem;
+    white-space: nowrap;
+  }
+  .tabs {
+    gap: 0.25rem 1.25rem;
+  }
+  .tabs a {
+    font-size: 1.15rem;
+    padding-block: 0.4rem;
+  }
+  .controls label,
+  .controls label:first-child {
+    flex-basis: 100%;
+  }
+  .controls button {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+/* Vrlo uski ekrani */
+@media (max-width: 359px) {
+  nav a {
+    font-size: 0.95rem;
+  }
+  .collections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Položeni mobitel */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero .wrap {
+    padding-block: 1.25rem;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+  }
+  .directory {
+    max-height: 70dvh;
+  }
+}
+
+/* Dodirni zasloni: veće površine za dodir */
+@media (pointer: coarse) {
+  .link,
+  .tabs a,
+  dialog button {
+    min-height: 44px;
+  }
+  .tabs a {
+    display: inline-flex;
+    align-items: center;
+  }
+  footer a {
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+}
+
+@media print {
+  .site-header nav,
+  .hero,
+  .controls,
+  .directory,
+  footer {
+    display: none !important;
+  }
+}
+
+/* Zbirke na tabletima: tri u prvom redu, dvije u drugom */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .collections {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .collections li {
+    grid-column: span 2;
+  }
+  .collections li:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .controls button {
+    flex: 1 1 100%;
+  }
+}
+@media (max-width: 359px) {
+  .search-field {
+    gap: 0.5rem;
+    padding-inline: 0.7rem;
+  }
+  .search-field svg {
+    width: 1.3rem;
+  }
+  .search input {
+    font-size: 1rem;
+    text-overflow: ellipsis;
+  }
+  .search input::placeholder {
+    font-size: 0.85rem;
+  }
+}
+/* Na širokim ekranima kolaž ostaje cijeli */
+@media (min-width: 1900px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: min(26.2vw, 760px);
+  }
+}

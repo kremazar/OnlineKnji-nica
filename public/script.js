@@ -56,6 +56,34 @@ const infoFor = (pub) =>
 
 const titleFor = (pub) => (infoFor(pub) || {}).title || pub.name;
 
+// Naslov u adresi: bez godina u zagradi, razmaci pretvoreni u _ (npr. Brioni_Insel-Zeitung)
+const ascii = (text) =>
+  text
+    .replace(/đ/g, "dj")
+    .replace(/Đ(?=[A-ZČĆŠŽĐ])|(?<=[A-ZČĆŠŽĐ])Đ/g, "DJ")
+    .replace(/Đ/g, "Dj")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+const catSlug = (cat) => ascii(cat).replace(/\s+/g, "_");
+const slugOf = (pub) =>
+  ascii(titleFor(pub))
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .trim()
+    .replace(/\s+/g, "_");
+
+// Adresu osvježava bez ponovnog učitavanja stranice
+function syncHash() {
+  if (!currentCategory || isFlatCategory(currentCategory.category)) return;
+  const pub = currentCategory.publications.find(
+    (p) => p.name === pubSelect.value,
+  );
+  if (!pub) return;
+  const parts = [catSlug(currentCategory.category), slugOf(pub)].map(
+    encodeURIComponent,
+  );
+  history.replaceState(null, "", `#digitalizirano/${parts.join("/")}`);
+}
+
 function fillSelect(select, items) {
   select.replaceChildren(
     ...items.map(([value, text]) => new Option(text, value)),
@@ -106,7 +134,7 @@ function openCategory(name, pubName, year) {
   $("categoryTabs").replaceChildren(
     ...(isIno ? INO_CATEGORIES : []).map((cat) => {
       const a = document.createElement("a");
-      a.href = `#gradja/${cat}`;
+      a.href = `#digitalizirano/${catSlug(cat)}`;
       a.textContent = CATEGORY_NAMES[cat];
       if (cat === name) a.setAttribute("aria-current", "page");
       return a;
@@ -138,10 +166,12 @@ function openCategory(name, pubName, year) {
       directoryButton(p.name, titleFor(p), () => {
         pubSelect.value = p.name;
         showPublication();
+        syncHash();
       }),
     ),
   );
-  if (pubs.some((p) => p.name === pubName)) pubSelect.value = pubName;
+  const wanted = pubs.find((p) => p.name === pubName || slugOf(p) === pubName);
+  if (wanted) pubSelect.value = wanted.name;
   showPublication(year);
 }
 
@@ -278,7 +308,7 @@ async function search(query) {
         results.push({
           title: titleFor(pub),
           note: year ? `${catName}, ${year}` : catName,
-          href: `#gradja/${[cat.category, pub.name, year].map(encodeURIComponent).join("/")}`,
+          href: `#digitalizirano/${[catSlug(cat.category), slugOf(pub)].map(encodeURIComponent).join("/")}`,
         });
       }
     }
@@ -328,21 +358,27 @@ function route() {
   }
   const [page = "", ...rest] = parts;
   const soon = { knjige: "Knjige", rukopisi: "Rukopisi" };
+  const alias = page === "gradja" ? "digitalizirano" : page;
   let view = [
-    "gradja",
+    "digitalizirano",
     "pretraga",
     "fotografije",
     "projekt",
     "kontakt",
-  ].includes(page)
-    ? page
+  ].includes(alias)
+    ? alias
     : "pocetna";
+  if (view === "digitalizirano") view = "gradja";
 
   if (soon[page]) {
     view = "priprema";
     $("soonTitle").textContent = soon[page];
   }
-  if (view === "gradja" && !CATEGORY_NAMES[rest[0]]) rest[0] = "NOVINE";
+  if (view === "gradja") {
+    const cats = Object.keys(CATEGORY_NAMES);
+    rest[0] =
+      cats.find((c) => c === rest[0] || catSlug(c) === rest[0]) || "NOVINE";
+  }
 
   document.querySelectorAll(".view").forEach((s) => {
     s.classList.toggle("active", s.id === `view-${view}`);
@@ -386,7 +422,10 @@ $("searchForm").addEventListener("submit", (e) => {
   if (location.hash === hash) route();
   else location.hash = hash;
 });
-pubSelect.addEventListener("change", () => showPublication());
+pubSelect.addEventListener("change", () => {
+  showPublication();
+  syncHash();
+});
 yearSelect.addEventListener("change", showYear);
 issueSelect.addEventListener("change", () => {
   if (!isFlatCategory(currentCategory.category)) return;

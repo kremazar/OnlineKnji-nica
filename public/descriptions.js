@@ -9,6 +9,11 @@ const fallbackDescriptions = {
                 <p><strong>Literatura:</strong> Dobrić, Bruno, Novine i časopisi na njemačkom jeziku u Istri (1871. - 1918.) : Pula, Opatija, Brijuni, Pula : Istarski ogranak Društva hrvatskih književnika, 2016.</p>
             `,
   },
+  // Duži ključ ima prednost pred "brioni", pa ovaj časopis ne dobiva naslov Insel-Zeitung
+  brioni_rivista: {
+    title: "Brioni rivista illustrata di sport e mondanità",
+    descriptionHtml: "",
+  },
   brioni: {
     title: "Brioni Insel-Zeitung (1910.-1914.)",
     descriptionHtml: `
